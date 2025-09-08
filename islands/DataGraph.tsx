@@ -1,7 +1,7 @@
 import type { Signal } from "@preact/signals";
 import { IS_BROWSER } from "fresh/runtime";
 import "chartist/dist/index.css";
-import { AutoScaleAxis, easings, LineChart } from "chartist";
+import { easings, LineChart } from "chartist";
 
 interface DataGraphProps {
   data: Signal<Map<string, any>>;
@@ -37,10 +37,6 @@ export default function DataGraph(props: DataGraphProps) {
       showPoint: false,
       fullWidth: true,
       height: "350px",
-      axisX: {
-        type: AutoScaleAxis,
-        onlyInteger: true,
-      },
     },
   );
 
