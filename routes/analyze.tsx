@@ -1,7 +1,7 @@
 import { useSignal } from "@preact/signals";
 import { Head } from "fresh/runtime";
 import { define } from "../utils.ts";
-import { Analyze } from "../components/icons/Analyze.tsx";
+import { Analyze } from "../components/icons/index.tsx";
 
 export default define.page((ctx) => {
   const count = useSignal(3);

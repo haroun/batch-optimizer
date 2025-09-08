@@ -19,3 +19,11 @@ This will watch the project directory and restart as necessary.
 ### Icons
 
 <https://heroicons.com/>
+
+### Reference
+
+<https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML>
+
+### Charts
+
+<https://github.com/chartist-js/chartist>

@@ -1,9 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { Button } from "../components/Button.tsx";
-import { Analyze } from "../components/icons/Analyze.tsx";
-import { Import } from "../components/icons/Import.tsx";
-import { Predict } from "../components/icons/Predict.tsx";
-import { View } from "../components/icons/View.tsx";
+import { Analyze, Import, Predict, View } from "../components/icons/index.tsx";
 
 export interface NavProps {
   class?: string;
