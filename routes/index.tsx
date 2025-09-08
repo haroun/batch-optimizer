@@ -1,7 +1,7 @@
 import { Signal, useSignal } from "@preact/signals";
 import { define } from "../utils.ts";
 import { View } from "../components/icons/View.tsx";
-// import DataGraph from "../islands/DataGraph.tsx";
+import DataGraph from "../islands/DataGraph.tsx";
 import DataTable from "../islands/DataTable.tsx";
 
 export default define.page((ctx) => {
@@ -73,7 +73,7 @@ export default define.page((ctx) => {
         <p class="my-4">
           <code class="mx-2">./routes/index.tsx</code> file, and refresh.
         </p>
-        {/* <DataGraph data={data} show={["output"]} /> */}
+        <DataGraph data={data} show={["output"]} />
         <DataTable data={data} />
         <a
           class="text-right text-sm text-stone-300"

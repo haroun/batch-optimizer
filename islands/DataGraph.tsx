@@ -1,10 +1,10 @@
 import type { Signal } from "@preact/signals";
 import { IS_BROWSER } from "fresh/runtime";
 import "chartist/dist/index.css";
-import { easings, LineChart } from "chartist";
+import { AutoScaleAxis, easings, LineChart } from "chartist";
 
 interface DataGraphProps {
-  data: Signal<Map<string, object>>;
+  data: Signal<Map<string, any>>;
   show: Signal<string[]>;
 }
 
@@ -13,25 +13,34 @@ export default function DataGraph(props: DataGraphProps) {
     return (
       <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
         <h3 class="text-xl font-bold">GRAPH</h3>
-        <div id="chart"></div>
+        <div
+          id="chart"
+          class="p-8 pt-10 my-2 min-h-96 rounded-md shadow-md bg-white border border-gray-200"
+        >
+        </div>
       </div>
     );
   }
 
+  const show = props.show.value || ["output"];
   const chart = new LineChart(
     "#chart",
     {
       labels: [...props.data.value.keys()],
-      series: props.show.value.map(
-        (column) => [
-          ...props.data.value.values().map((batch) => batch[column] ?? null),
-        ],
+      series: show.map(
+        (column) =>
+          [...props.data.value.values()].map((batch) => batch[column] ?? null),
       ),
     },
     {
       showArea: true,
       showPoint: false,
       fullWidth: true,
+      height: "350px",
+      axisX: {
+        type: AutoScaleAxis,
+        onlyInteger: true,
+      },
     },
   );
 
@@ -56,7 +65,11 @@ export default function DataGraph(props: DataGraphProps) {
   return (
     <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
       <h3 class="text-xl font-bold">GRAPH</h3>
-      <div id="chart"></div>
+      <div
+        id="chart"
+        class="p-8 pt-10 my-2 min-h-96 rounded-md shadow-md bg-white border border-gray-200"
+      >
+      </div>
     </div>
   );
 }
