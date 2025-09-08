@@ -11,7 +11,7 @@ export function Footer(props: FooterProps) {
       class={`${props.class || ""}`}
     >
       {props.children || ""}
-      <small class="col-span-12 justify-self-end align-self-end">
+      <small class="col-span-12 justify-self-end align-self-end text-stone-300">
         © {new Date().getFullYear()} haroun
       </small>
     </footer>
