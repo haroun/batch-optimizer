@@ -20,7 +20,7 @@ export function Nav(props: NavProps) {
             href="/"
             title="VIEW"
             tabindex={0}
-            class="p-1 flex gap-1 rounded-sm aria-[current=page]:bg-white transition-colors hover:bg-white hover:px-2 focus:bg-white focus:px-2"
+            class="p-1 flex items-center gap-1 rounded-sm aria-[current=page]:bg-white transition-colors hover:bg-white hover:px-2 focus:bg-white focus:px-2"
           >
             <View />
             VIEW
@@ -31,7 +31,7 @@ export function Nav(props: NavProps) {
             href="/analyze"
             title="ANALYZE"
             tabindex={0}
-            class="p-1 flex gap-1 rounded-sm aria-[current=page]:bg-white transition-colors hover:bg-white hover:px-2 focus:bg-white focus:px-2"
+            class="p-1 flex items-center gap-1 rounded-sm aria-[current=page]:bg-white transition-colors hover:bg-white hover:px-2 focus:bg-white focus:px-2"
           >
             <Analyze />
             ANALYZE
@@ -42,7 +42,7 @@ export function Nav(props: NavProps) {
             href="/predict"
             title="PREDICT"
             tabindex={0}
-            class="p-1 flex gap-1 rounded-sm aria-[current=page]:bg-white transition-colors hover:bg-white hover:px-2 focus:bg-white focus:px-2"
+            class="p-1 flex items-center gap-1 rounded-sm aria-[current=page]:bg-white transition-colors hover:bg-white hover:px-2 focus:bg-white focus:px-2"
           >
             <Predict />
             PREDICT

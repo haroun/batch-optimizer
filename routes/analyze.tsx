@@ -14,7 +14,7 @@ export default define.page((ctx) => {
         id="analyze"
         class="col-span-full p-8 mb-4 bg-white border border-gray-200 rounded-md shadow-md"
       >
-        <h2 class="text-4xl font-bold">
+        <h2 class="text-4xl font-bold flex items-center gap-1">
           <Analyze />
           ANALYZE
         </h2>
