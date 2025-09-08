@@ -1,9 +1,4 @@
-import type { ComponentChildren } from "preact";
-
-export interface TrendingNoneProps {
-}
-
-export function TrendingNone(props: TrendingNoneProps) {
+export function TrendingNone() {
   return (
     // arrow-long-right
     <svg

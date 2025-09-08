@@ -1,9 +1,4 @@
-import type { ComponentChildren } from "preact";
-
-export interface ImportProps {
-}
-
-export function Import(props: ImportProps) {
+export function Import() {
   return (
     // arrow-down-tray
     <svg

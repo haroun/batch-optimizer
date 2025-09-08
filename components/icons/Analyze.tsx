@@ -1,9 +1,4 @@
-import type { ComponentChildren } from "preact";
-
-export interface AnalyzeProps {
-}
-
-export function Analyze(props: AnalyzeProps) {
+export function Analyze() {
   return (
     // command-line
     <svg

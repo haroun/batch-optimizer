@@ -1,39 +1,62 @@
 import type { Signal } from "@preact/signals";
+import { IS_BROWSER } from "fresh/runtime";
+import "chartist/dist/index.css";
+import { easings, LineChart } from "chartist";
 
 interface DataGraphProps {
-  count: Signal<number>;
+  data: Signal<Map<string, object>>;
+  show: Signal<string[]>;
 }
 
 export default function DataGraph(props: DataGraphProps) {
+  if (!IS_BROWSER) {
+    return (
+      <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
+        <h3 class="text-xl font-bold">GRAPH</h3>
+        <div id="chart"></div>
+      </div>
+    );
+  }
+
+  const chart = new LineChart(
+    "#chart",
+    {
+      labels: [...props.data.value.keys()],
+      series: props.show.value.map(
+        (column) => [
+          ...props.data.value.values().map((batch) => batch[column] ?? null),
+        ],
+      ),
+    },
+    {
+      showArea: true,
+      showPoint: false,
+      fullWidth: true,
+    },
+  );
+
+  chart.on("draw", (data) => {
+    if (data.type === "line" || data.type === "area") {
+      data.element.animate({
+        d: {
+          begin: 2000 * data.index,
+          dur: 2000,
+          from: data.path
+            .clone()
+            .scale(1, 0)
+            .translate(0, data.chartRect.height())
+            .stringify(),
+          to: data.path.clone().stringify(),
+          easing: easings.easeOutQuint,
+        },
+      });
+    }
+  });
+
   return (
     <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
       <h3 class="text-xl font-bold">GRAPH</h3>
-      <table class="w-full p-2 my-2 rounded-md shadow-md bg-white border border-gray-200 border-separate border-spacing-2 table-auto [&_:is(th,td)]:text-left [&_:is(th)]:border-b [&_:is(th)]:border-gray-300">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Age</th>
-            <th>Pronouns</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Gabriel</td>
-            <td>13</td>
-            <td>he/him</td>
-          </tr>
-          <tr>
-            <td>Elva</td>
-            <td>8</td>
-            <td>she/her</td>
-          </tr>
-          <tr>
-            <td>Freida</td>
-            <td>5</td>
-            <td>she/her</td>
-          </tr>
-        </tbody>
-      </table>
+      <div id="chart"></div>
     </div>
   );
 }

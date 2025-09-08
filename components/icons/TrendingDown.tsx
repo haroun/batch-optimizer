@@ -1,9 +1,4 @@
-import type { ComponentChildren } from "preact";
-
-export interface TrendingDownProps {
-}
-
-export function TrendingDown(props: TrendingDownProps) {
+export function TrendingDown() {
   return (
     // arrow-trending-down
     <svg

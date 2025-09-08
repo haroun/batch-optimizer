@@ -1,9 +1,4 @@
-import type { ComponentChildren } from "preact";
-
-export interface ViewProps {
-}
-
-export function View(props: ViewProps) {
+export function View() {
   return (
     // chart-pie
     <svg

@@ -1,13 +1,7 @@
-import { useSignal } from "@preact/signals";
-import { Head } from "fresh/runtime";
 import { define } from "../utils.ts";
 import { Predict } from "../components/icons/index.tsx";
 
-export default define.page((ctx) => {
-  const count = useSignal(3);
-
-  console.log("Shared value " + ctx.state.shared);
-
+export default define.page(() => {
   return (
     <>
       <article

@@ -1,9 +1,4 @@
-import type { ComponentChildren } from "preact";
-
-export interface PredictProps {
-}
-
-export function Predict(props: PredictProps) {
+export function Predict() {
   return (
     // cube-transparent
     <svg

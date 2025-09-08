@@ -1,4 +1,3 @@
-import type { ComponentChildren } from "preact";
 import { Button } from "../components/Button.tsx";
 import { Analyze, Import, Predict, View } from "../components/icons/index.tsx";
 
