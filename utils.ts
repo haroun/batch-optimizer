@@ -4,6 +4,7 @@ import { createDefine } from "fresh";
 // data among middlewares, layouts and routes.
 export interface State {
   shared: string;
+  currentPage: "view" | "analyze" | "predict";
 }
 
 export const define = createDefine<State>();

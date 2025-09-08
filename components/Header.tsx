@@ -11,7 +11,14 @@ export function Header(props: HeaderProps) {
       class={`${props.class || ""}`}
     >
       <h1 class="col-span-12 justify-self-start">
-        <a href="/" title="BATCH OPTIMIZER" tabindex={0}>BATCH OPTIMIZER</a>
+        <a
+          class="text-sm font-bold"
+          href="/"
+          title="BATCH OPTIMIZER"
+          tabindex={0}
+        >
+          BATCH OPTIMIZER
+        </a>
       </h1>
       {props.children}
     </header>

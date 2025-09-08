@@ -11,7 +11,8 @@ export function Button(props: ButtonProps) {
   return (
     <button
       {...props}
-      class="px-2 py-1 border-gray-500 border-2 rounded-sm bg-white hover:bg-gray-200 transition-colors"
+      tabindex={0}
+      class="px-2 py-8 border-amber-200 border-2 rounded-sm bg-white focus:bg-gray-50 hover:bg-gray-50 transition-colors w-full grid justify-center items-center justify-items-center hover:cursor-pointer"
     />
   );
 }
