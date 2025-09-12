@@ -6,10 +6,12 @@ interface DataTableProps {
 }
 
 export default function DataTable(props: DataTableProps) {
+  const title = "#";
+
   const iterator = props.data.value.values();
   const keys: Set<string> = iterator.reduce(
     (acc, batch) => acc.union(new Set([...Object.keys(batch)])),
-    new Set(),
+    new Set([title]),
   );
 
   return (
@@ -27,11 +29,11 @@ export default function DataTable(props: DataTableProps) {
             </tr>
           </thead>
           <tbody>
-            {[...props.data.value.values()].map((batch) => (
+            {[...props.data.value.entries()].map(([index, batch]) => (
               <tr>
                 {[...keys.values()].map((key) => (
                   <td class="py-3 border-t border-gray-100">
-                    {batch[key] ?? ""}
+                    {key === title ? index : batch[key] ?? ""}
                   </td>
                 ))}
               </tr>
