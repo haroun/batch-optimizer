@@ -25,6 +25,9 @@ export default define.page(() => {
           <Predict />
           PREDICT
         </Button>
+
+        <hr class="my-8 border-dashed border-stone-200" />
+
         <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
           <h3 class="text-xl font-bold">ACCURACY</h3>
           <section
