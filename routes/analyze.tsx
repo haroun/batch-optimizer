@@ -1,5 +1,6 @@
 import { define } from "../utils.ts";
 import { Analyze } from "../components/icons/index.tsx";
+import { Button } from "../components/Button.tsx";
 
 export default define.page(() => {
   return (
@@ -13,8 +14,13 @@ export default define.page(() => {
           ANALYZE
         </h2>
         <p class="my-4">
-          <code class="mx-2">./routes/index.tsx</code> file, and refresh.
+          Analyze all previous imported data. This will compute trends and
+          improve predictions.
         </p>
+        <Button>
+          <Analyze />
+          ANALYZE
+        </Button>
         <a
           class="text-right text-sm text-stone-300"
           href="#top"

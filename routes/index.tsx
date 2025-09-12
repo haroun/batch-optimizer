@@ -71,7 +71,10 @@ export default define.page((ctx) => {
           VIEW
         </h2>
         <p class="my-4">
-          <code class="mx-2">./routes/index.tsx</code> file, and refresh.
+          View the output index score over time and the last batches.
+        </p>
+        <p class="my-4">
+          You can monitor the output index score trends.
         </p>
         <DataGraph data={data} show={["output"]} />
         <DataTable data={data} />
