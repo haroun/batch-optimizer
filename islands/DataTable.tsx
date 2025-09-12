@@ -15,20 +15,30 @@ export default function DataTable(props: DataTableProps) {
   return (
     <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
       <h3 class="text-xl font-bold">RECENT BATCHES</h3>
-      <table class="w-full p-2 my-2 rounded-md shadow-md bg-white border border-gray-200 border-separate border-spacing-2 table-auto [&_:is(th,td)]:text-left [&_:is(th)]:border-b [&_:is(th)]:border-gray-300">
-        <thead>
-          <tr>
-            {[...keys.values()].map((key) => <th>{key}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {[...props.data.value.values()].map((batch) => (
+      <section class="px-8 py-2 my-2 rounded-md shadow-md bg-white border border-gray-200">
+        <table class="w-full table-auto">
+          <thead>
             <tr>
-              {[...keys.values()].map((key) => <td>{batch[key] ?? ""}</td>)}
+              {[...keys.values()].map((key) => (
+                <th class="py-3 text-left border-b border-gray-300">
+                  {key}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {[...props.data.value.values()].map((batch) => (
+              <tr>
+                {[...keys.values()].map((key) => (
+                  <td class="py-3 border-t border-gray-100">
+                    {batch[key] ?? ""}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </div>
   );
 }

@@ -13,11 +13,11 @@ export default function DataGraph(props: DataGraphProps) {
     return (
       <div class="p-4 mb-4 bg-stone-100 border border-gray-200 rounded-md shadow-md">
         <h3 class="text-xl font-bold">GRAPH</h3>
-        <div
+        <section
           id="chart"
           class="p-8 pt-10 my-2 min-h-96 rounded-md shadow-md bg-white border border-gray-200"
         >
-        </div>
+        </section>
       </div>
     );
   }
