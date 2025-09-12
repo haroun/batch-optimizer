@@ -1,5 +1,5 @@
 import { Button } from "../components/Button.tsx";
-import { Analyze, Import, Predict, View } from "../components/icons/index.tsx";
+import { Analyze, Predict, View } from "../components/icons/index.tsx";
 
 export interface NavProps {
   class?: string;
@@ -43,13 +43,6 @@ export function Nav(props: NavProps) {
             <Predict />
             PREDICT
           </a>
-        </li>
-        <hr class="my-8 border-dashed border-stone-200" />
-        <li class="my-2">
-          <Button>
-            <Import />
-            UPLOAD
-          </Button>
         </li>
       </ul>
     </nav>
